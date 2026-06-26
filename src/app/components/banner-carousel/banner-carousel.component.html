@@ -1,0 +1,31 @@
+<div class="carousel-container"
+  (pointerenter)="onPointerEnter()"
+  (pointerleave)="onPointerLeave()">
+
+  <div class="carousel-track" [style.transform]="'translateX(-' + currentIndex() * 100 + '%)'">
+    <div class="carousel-slide" *ngFor="let offer of offers()">
+      <div class="slide-content">
+        <div class="slide-icon">{{ offer.image }}</div>
+        <div class="slide-info">
+          <span class="slide-discount">{{ offer.discount }}</span>
+          <h2 class="slide-title">{{ offer.title }}</h2>
+          <p class="slide-description">{{ offer.description }}</p>
+          <button class="slide-cta">Ver oferta →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-btn carousel-btn--prev" (click)="prev()" aria-label="Anterior">‹</button>
+  <button class="carousel-btn carousel-btn--next" (click)="next()" aria-label="Siguiente">›</button>
+
+  <div class="carousel-dots">
+    <button
+      *ngFor="let offer of offers(); let i = index"
+      class="dot"
+      [class.dot--active]="i === currentIndex()"
+      (click)="goTo(i)"
+      [attr.aria-label]="'Ir a oferta ' + (i + 1)">
+    </button>
+  </div>
+</div>

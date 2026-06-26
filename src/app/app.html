@@ -1,0 +1,33 @@
+<app-menu></app-menu>
+
+<main class="main-content">
+  <app-banner-carousel></app-banner-carousel>
+
+  <section class="season-info">
+    <div class="season-header">
+      <span class="season-icon">{{ seasonService.seasonData().icon }}</span>
+      <h1>{{ seasonService.seasonData().label }}</h1>
+    </div>
+    <p class="season-subtitle">
+      Descubre nuestras ofertas especiales para esta temporada.
+      Usa el menú "Temporadas" para explorar otras épocas del año.
+    </p>
+  </section>
+
+  <section class="products-grid">
+    @for (product of dummyProducts; track product.name) {
+      <div class="product-card">
+        <div class="product-img">{{ product.emoji }}</div>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="product-price">{{ product.price }}</p>
+          <button class="product-btn">Añadir al carrito</button>
+        </div>
+      </div>
+    }
+  </section>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 EcoEstacional - Tienda con ofertas por temporada</p>
+</footer>

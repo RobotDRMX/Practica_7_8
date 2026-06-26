@@ -1,0 +1,49 @@
+<nav class="main-nav">
+  <div class="logo" (pointerenter)="onPointerEnter('logo')" (pointerleave)="onPointerLeave('logo')">
+    <span class="logo-icon">🛒</span>
+    <span class="logo-text">EcoEstacional</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link">Inicio</a></li>
+
+    <li class="dropdown"
+      (pointerenter)="onPointerEnter('categorias')"
+      (pointerleave)="onPointerLeave('categorias')">
+      <a href="#" class="nav-link">Categorías ▾</a>
+      <ul class="dropdown-menu" [class.show]="dropdownState['categorias']">
+        <li *ngFor="let cat of categories">
+          <a href="#">{{ cat.icon }} {{ cat.name }}</a>
+        </li>
+      </ul>
+    </li>
+
+    <li class="dropdown"
+      (pointerenter)="onPointerEnter('temporadas')"
+      (pointerleave)="onPointerLeave('temporadas')">
+      <a href="#" class="nav-link">
+        {{ seasonService.seasonData().icon }} Temporadas ▾
+      </a>
+      <ul class="dropdown-menu" [class.show]="dropdownState['temporadas']">
+        <li *ngFor="let s of seasons">
+          <a href="#" (click)="selectSeason(s.id)" (pointerenter)="onPointerEnter('temporadas')">
+            {{ s.icon }} {{ s.label }}
+          </a>
+        </li>
+        <li class="divider"></li>
+        <li>
+          <a href="#" (click)="selectSeason(null)">🔄 Automático</a>
+        </li>
+      </ul>
+    </li>
+
+    <li><a href="#" class="nav-link">Ofertas</a></li>
+    <li><a href="#" class="nav-link">Contacto</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <span class="season-badge" [style.background]="seasonService.seasonData().color">
+      {{ seasonService.seasonData().icon }} {{ seasonService.seasonData().label }}
+    </span>
+  </div>
+</nav>
